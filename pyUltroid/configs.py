@@ -53,3 +53,5 @@ class Var:
     DATABASE_URL = config("DATABASE_URL", default=None)
     # for MONGODB users
     MONGO_URI = config("MONGO_URI", default=None)
+    # nama database Mongo (SosmedBot manager memakai satu DB per ubot)
+    MONGO_DB_NAME = config("MONGO_DB_NAME", default="UltroidDB")

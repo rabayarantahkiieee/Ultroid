@@ -18,6 +18,10 @@
 
 Ditambah 80+ plugin bawaan Ultroid (admin tools, sticker, PM permit, musik voice chat, dll.). Ketik `.help` untuk daftar lengkap.
 
+## 🤖 Bot Pembuat Userbot (Manager)
+
+Ingin orang lain bisa membuat SosmedBot sendiri cukup lewat `/start` di bot Telegram Anda? Lihat **[manager/README.md](manager/README.md)**. Gratis, semua fitur, tiap pelanggan terisolasi dengan aman di VPS Anda.
+
 ## 🚀 Cara Deploy
 
 ### 1. Siapkan variabel
