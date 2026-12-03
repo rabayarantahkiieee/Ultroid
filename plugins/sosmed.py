@@ -40,7 +40,7 @@ import time
 
 from telethon import events
 
-from . import LOGS, humanbytes, time_formatter, udB, ultroid_bot, ultroid_cmd
+from . import LOGS, humanbytes, set_attributes, time_formatter, udB, ultroid_bot, ultroid_cmd
 
 try:
     from yt_dlp import YoutubeDL
@@ -93,6 +93,7 @@ def _opts(outdir, audio=False):
         "outtmpl": f"{outdir}/%(id)s_%(autonumber)s.%(ext)s",
         "quiet": True,
         "no_warnings": True,
+        "noprogress": True,
         "noplaylist": False,
         "playlistend": 10,  # carousel/album maksimal 10 item
         "max_filesize": max_mb * 1024 * 1024,
@@ -189,8 +190,13 @@ async def _send(event, msg, url, audio=False, reply_to=None):
         reply_to = reply_to or event.reply_to_msg_id or event.id
         if len(files) == 1:
             f = files[0]
+            attributes = None
+            try:
+                attributes = await set_attributes(f)
+            except Exception as er:
+                LOGS.warning(f"SosmedBot: gagal baca metadata {f}: {er}")
             up, _ = await event.client.fast_uploader(
-                f, show_progress=True, event=msg, to_delete=False
+                f, show_progress=True, event=msg, to_delete=False, use_cache=False
             )
             await event.client.send_file(
                 event.chat_id,
@@ -198,7 +204,7 @@ async def _send(event, msg, url, audio=False, reply_to=None):
                 caption=caption,
                 supports_streaming=True,
                 reply_to=reply_to,
-                thumb=None,
+                attributes=attributes,
             )
         else:
             # carousel / album: kirim per 10 file
