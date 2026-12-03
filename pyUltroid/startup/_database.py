@@ -336,7 +336,7 @@ def UltroidDB():
                 retry_on_timeout=True,
             )
         elif MongoClient:
-            return MongoDB(Var.MONGO_URI)
+            return MongoDB(Var.MONGO_URI, dbname=Var.MONGO_DB_NAME)
         elif psycopg2:
             return SqlDB(Var.DATABASE_URL)
         else:
