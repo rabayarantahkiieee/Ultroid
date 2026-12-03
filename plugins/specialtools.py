@@ -385,7 +385,7 @@ async def quott_(event):
         )
     except Exception as er:
         return await msg.edit(str(er))
-    message = await reply.reply("Quotly by Ultroid", file=file)
+    message = await reply.reply("Quotly by SosmedBot", file=file)
     os.remove(file)
     await msg.delete()
     return message

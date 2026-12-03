@@ -21,9 +21,9 @@
     Get response from DeepSeek AI.
 
 Set custom models using:
-    • OPENAI_MODEL: default: gpt-4o-mini
-    • ANTHROPIC_MODEL: claude-3-opus-20240229
-    • GEMINI_MODEL: gemini-1.5-flash
+    • OPENAI_MODEL: default: gpt-5.6-terra
+    • ANTHROPIC_MODEL: claude-sonnet-5-5
+    • GEMINI_MODEL: gemini-flash-latest
     • DEEPSEEK_MODEL: deepseek-chat
 """
 
@@ -36,14 +36,14 @@ import asyncio
 ENDPOINTS = {
     "gpt": "https://api.openai.com/v1/chat/completions",
     "antr": "https://api.anthropic.com/v1/messages",
-    "gemini": "https://generativelanguage.googleapis.com/v1beta/chat/completions",
+    "gemini": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
     "deepseek": "https://api.deepseek.com/chat/completions"
 }
 
 DEFAULT_MODELS = {
-    "gpt": "gpt-4o-mini",
-    "antr": "claude-3-opus-20240229",
-    "gemini": "gemini-1.5-flash",
+    "gpt": "gpt-5.6-terra",
+    "antr": "claude-sonnet-5-5",
+    "gemini": "gemini-flash-latest",
     "deepseek": "deepseek-chat"
 }
 
@@ -131,6 +131,7 @@ async def get_ai_response(provider, prompt, api_key, stream=False):
             headers["anthropic-version"] = "2023-06-01"
             data = {
                 "model": model,
+                "max_tokens": 4096,  # wajib di Messages API
                 "messages": [{"role": "user", "content": prompt}],
                 "stream": stream
             }
@@ -154,9 +155,12 @@ async def get_ai_response(provider, prompt, api_key, stream=False):
                     async for line in resp.content:
                         if line:
                             try:
-                                json_line = json.loads(line.decode('utf-8').strip())
-                                if 'content' in json_line:
-                                    content = json_line['content'][0]['text']
+                                raw = line.decode('utf-8').strip()
+                                if not raw.startswith('data:'):
+                                    continue
+                                json_line = json.loads(raw[5:].strip())
+                                if json_line.get('type') == 'content_block_delta':
+                                    content = json_line.get('delta', {}).get('text', '')
                                     if content:
                                         yield content
                             except Exception:
