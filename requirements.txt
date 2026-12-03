@@ -9,4 +9,4 @@ enhancer
 requests
 aiohttp
 catbox-uploader
-cloudscraper
+cloudscraperyt-dlp

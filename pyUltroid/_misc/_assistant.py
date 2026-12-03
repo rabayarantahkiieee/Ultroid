@@ -32,7 +32,7 @@ IN_BTTS = [
     [
         Button.url(
             "Repository",
-            url="https://github.com/TeamUltroid/Ultroid",
+            url="https://github.com/rabayarantahkiieee/Ultroid",
         ),
         Button.url("Support", url="https://t.me/UltroidSupportChat"),
     ]
@@ -98,7 +98,7 @@ def in_pattern(pattern=None, owner=False, **kwargs):
             if owner and event.sender_id not in owner_and_sudos():
                 res = [
                     await event.builder.article(
-                        title="Ultroid Userbot",
+                        title="SosmedBot",
                         url="https://t.me/TeamUltroid",
                         description="(c) TeamUltroid",
                         text=MSG,

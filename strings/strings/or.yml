@@ -153,7 +153,7 @@ gdrive_1: "`ଆପଣ ଗୁଗୁଲ୍ ଡ୍ରାଇଭ୍ ସହିତ ପ�
 gdrive_2: "[ଏଠାରେ](https://console.developers.google.com/flows/enableapi?apiid=drive) ଯାଆନ୍ତୁ ଏବଂ ଆପଣଙ୍କର `GDRIVE_CLIENT_ID` ଏବ `GDRIVE_CLIENT_SECRET` ପ୍ରାପ୍ତ କରନ୍ତୁ|\n\n`GDRIVE_CLIENT_ID GDRIVE_CLIENT_SECRET` ସ୍ପେସ୍ ଦ୍ୱାରା ପୃଥକ ହେଉଥିବା|/nଏହିପରି ଆପଣଙ୍କର `GDRIVE_CLIENT_ID` ଏବଂ `GDRIVE_CLIENT_SECRET` ପଠାନ୍ତୁ |"
 gdrive_3: "`ଭୁଲ Client Id`"
 gdrive_4: "`କିଛି ଭୁଲ ହୋଇ ଗଲା! ପୁନର୍ବାର `/ auth` ପଠାନ୍ତୁ |\nଯଦି ସମାନ ଘଟଣା ଘଟେ `@ TheUltroid` ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ |"
-gdrive_5: "`ସଫଳତା!\nUltroid Userbot ସହିତ ଗୁଗୁଲ୍ ଡ୍ରାଇଭ୍ ବ୍ୟବହାର କରିବାକୁ ଆପଣ ପୂର୍ଣ୍ଣ ପ୍ରସ୍ତୁତ ଅଛନ୍ତି.`"
+gdrive_5: "`ସଫଳତା!\nSosmedBot ସହିତ ଗୁଗୁଲ୍ ଡ୍ରାଇଭ୍ ବ୍ୟବହାର କରିବାକୁ ଆପଣ ପୂର୍ଣ୍ଣ ପ୍ରସ୍ତୁତ ଅଛନ୍ତି.`"
 gdrive_6: "`{}` କୁ ଯାଆନ୍ତୁ ଏବଂ `/auth.` ପଠାନ୍ତୁ|"
 gdrive_7: "**ସଫଳତାର ସହିତ G-Drive ରେ ଫାଇଲ୍ ଅପଲୋଡ୍ ହୋଇଗଲା:**\n\n[{}]({})"
 

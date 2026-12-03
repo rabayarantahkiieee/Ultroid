@@ -76,7 +76,7 @@ async def _(e):
     if match:
         split = match.split(maxsplit=1)
         request = split[0] in ["r", "request"]
-        title = "Created by Ultroid"
+        title = "Created by SosmedBot"
         if len(split) > 1:
             match = split[1]
             spli = match.split(maxsplit=1)
